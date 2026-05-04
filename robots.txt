@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Crawl-delay:3
+Sitemap:https://w.shadowglam.com.bd/index.php/sitemap.xml

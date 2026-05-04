@@ -1,0 +1,220 @@
+/* === GOOGLE FONTS & VARIABLES === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #3498db;
+    --bg-light: #f0f2f5; /* Aro soft background */
+    --sidebar-width: 280px; /* Sidebar ektu chora */
+    --card-shadow: 0 10px 30px rgba(0,0,0,0.05); /* Softer shadow */
+    --transition: all 0.3s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: #444;
+}
+
+/* === SIDEBAR STYLING === */
+.sidebar {
+    width: var(--sidebar-width);
+    background: white; /* White Sidebar for cleaner look */
+    border-right: 1px solid #eee;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.sidebar-header {
+    padding: 30px;
+    text-align: center;
+    background: white;
+}
+
+.sidebar-header h2 { 
+    font-size: 24px; 
+    font-weight: 700; 
+    color: var(--primary-color);
+    letter-spacing: 1px; 
+}
+
+.sidebar-menu { padding: 20px; overflow-y: auto; height: calc(100vh - 100px); }
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    padding: 18px 25px; /* More spacing */
+    color: #7f8c8d;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: var(--transition);
+    border-radius: 12px;
+    margin-bottom: 10px; /* Gap between menu items */
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+    background: #eef2f7;
+    color: var(--accent-color);
+    transform: translateX(5px);
+}
+
+.sidebar-menu a i { margin-right: 15px; width: 25px; text-align: center; font-size: 20px; }
+
+/* === MAIN CONTENT === */
+.content {
+    margin-left: var(--sidebar-width);
+    padding: 50px; /* Onek faka faka */
+    transition: var(--transition);
+    min-height: 100vh;
+}
+
+/* Top Stats Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px; /* Cards dure dure thakbe */
+    margin-bottom: 50px;
+}
+
+.card {
+    background: white;
+    padding: 35px; /* Big padding */
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    border: 1px solid white;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08); 
+    border-color: #eef2f7;
+}
+
+.card h3 { color: #95a5a6; font-size: 14px; font-weight: 600; text-transform: uppercase; margin-bottom: 15px; }
+.card p { color: var(--primary-color); font-size: 36px; font-weight: 700; }
+.card-icon { 
+    position: absolute; right: 25px; top: 25px; 
+    font-size: 50px; color: var(--accent-color); opacity: 0.1; 
+}
+
+/* === SPACIOUS & COLORFUL TABLE === */
+.table-container {
+    background: transparent; /* Transparent container */
+    margin-top: 20px;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.table-header h3 { font-size: 22px; color: var(--primary-color); }
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 20px; /* Row er majhe onek gap */
+    min-width: 800px;
+}
+
+table thead th {
+    color: #95a5a6;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+    padding: 0 20px 10px 20px;
+    text-align: left;
+    letter-spacing: 1px;
+}
+
+/* Row Design */
+table tbody tr {
+    background: white;
+    box-shadow: var(--card-shadow);
+    border-radius: 15px; /* Rounded Row */
+    transition: transform 0.2s;
+}
+
+table tbody tr:hover { transform: scale(1.02); }
+
+table td {
+    padding: 25px 30px; /* Cell er vitore faka */
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+/* === ALADA ALADA COLUMN COLOR LOGIC === */
+
+/* 1st Column: Shop Info (Clean White) */
+table td:nth-child(1) {
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 2nd Column: Date (Light Blue Tint) */
+table td:nth-child(2) {
+    background-color: #f8fbff; 
+    color: #555;
+    font-weight: 500;
+}
+
+/* 3rd Column: Reference (Light Gray Tint) */
+table td:nth-child(3) {
+    background-color: #fafafa;
+    color: #777;
+    font-family: monospace; /* Monospace for IDs looks cool */
+    font-size: 14px;
+}
+
+/* 4th Column: Amount (Light Green/Money Tint) */
+table td:nth-child(4) {
+    background-color: #f0fdf4; /* Green tint */
+    color: #166534;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* 5th Column: Status (White again + Rounded End) */
+table td:nth-child(5) {
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+    text-align: right;
+}
+
+/* Status Badges */
+.status {
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+}
+.status-completed { background: #dcfce7; color: #166534; }
+.status-pending { background: #fef3c7; color: #b45309; }
+.status-rejected { background: #fee2e2; color: #b91c1c; }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.active { transform: translateX(0); }
+    .content { margin-left: 0; padding: 20px; }
+    .mobile-header { display: flex; padding: 20px; background: white; border-radius: 15px; margin-bottom: 30px; justify-content: space-between; align-items: center; box-shadow: var(--card-shadow); }
+    .menu-toggle { font-size: 24px; color: var(--primary-color); }
+    .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; display: none; }
+    .overlay.active { display: block; }
+}

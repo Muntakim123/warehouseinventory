@@ -1,0 +1,7 @@
+[23-Apr-2026 08:21:11 UTC] PHP Warning:  include(db.php): Failed to open stream: No such file or directory in /home/dcvzsofw/s.smifty.com/accounts/dbew.php on line 2
+[23-Apr-2026 08:21:11 UTC] PHP Warning:  include(): Failed opening 'db.php' for inclusion (include_path='.:/opt/alt/php83/usr/share/pear:/opt/alt/php83/usr/share/php:/usr/share/pear:/usr/share/php') in /home/dcvzsofw/s.smifty.com/accounts/dbew.php on line 2
+[23-Apr-2026 08:21:11 UTC] PHP Warning:  Undefined variable $conn in /home/dcvzsofw/s.smifty.com/accounts/dbew.php on line 6
+[23-Apr-2026 08:21:11 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/dcvzsofw/s.smifty.com/accounts/dbew.php:6
+Stack trace:
+#0 {main}
+  thrown in /home/dcvzsofw/s.smifty.com/accounts/dbew.php on line 6
